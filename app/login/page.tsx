@@ -2,7 +2,7 @@
 
 import { signInWithEmailAndPassword } from "firebase/auth";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { AuthShell } from "../../src/components/auth/auth-shell";
 import { Button } from "../../src/components/ui/button";
@@ -20,8 +20,6 @@ function getErrorMessage(error: unknown) {
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const nextPath = searchParams.get("next") || "/";
   const { user, loading, loginWithGoogle } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,7 +40,7 @@ export default function LoginPage() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.replace(nextPath);
+      router.replace("/");
     } catch (error) {
       setError(getErrorMessage(error));
     } finally {
@@ -56,7 +54,7 @@ export default function LoginPage() {
 
     try {
       await loginWithGoogle();
-      router.replace(nextPath);
+      router.replace("/");
     } catch (error) {
       setError(getErrorMessage(error));
     } finally {
